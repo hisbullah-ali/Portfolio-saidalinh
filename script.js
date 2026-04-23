@@ -187,36 +187,29 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 });
 
-// Contact Form Handling
+// Contact Form Handling - kirim via mailto ke Gmail
 document.addEventListener('DOMContentLoaded', () => {
-    const contactForm = document.querySelector('.form');
-    
+    const contactForm = document.getElementById('contactForm');
+
     if (contactForm) {
         contactForm.addEventListener('submit', (e) => {
             e.preventDefault();
-            
-            // Get form data
-            const formData = new FormData(contactForm);
-            const formInputs = contactForm.querySelectorAll('.form-input');
-            const submitBtn = contactForm.querySelector('.form-btn');
-            
-            // Show loading state
-            const originalText = submitBtn.innerHTML;
-            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Mengirim...';
-            submitBtn.disabled = true;
-            
-            // Simulate form submission (replace with actual form handling)
-            setTimeout(() => {
-                // Show success message
-                showNotification('Pesan berhasil dikirim! Terima kasih.', 'success');
-                
-                // Reset form
-                contactForm.reset();
-                
-                // Reset button
-                submitBtn.innerHTML = originalText;
-                submitBtn.disabled = false;
-            }, 2000);
+
+            const name    = document.getElementById('senderName').value.trim();
+            const email   = document.getElementById('senderEmail').value.trim();
+            const subject = document.getElementById('senderSubject').value.trim();
+            const message = document.getElementById('senderMessage').value.trim();
+
+            const body = `Nama: ${name}\nEmail: ${email}\n\n${message}`;
+
+            const mailtoLink = `mailto:saidalinh37@gmail.com`
+                + `?subject=${encodeURIComponent(subject)}`
+                + `&body=${encodeURIComponent(body)}`;
+
+            window.location.href = mailtoLink;
+
+            showNotification('Membuka aplikasi email...', 'success');
+            contactForm.reset();
         });
     }
 });
